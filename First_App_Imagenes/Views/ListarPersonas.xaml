@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="First_App_Imagenes.Views.ListarPersonas"
+             Title="Personas registradas">
+    <ListView x:Name="ListaPersonas" ItemTapped="ListaPersonas_Tapped" HasUnevenRows="True">
+        <ListView.ItemTemplate>
+            <DataTemplate>
+                <ViewCell>
+                    <ViewCell.ContextActions>
+                        <MenuItem Text="Eliminar" IsDestructive="True"
+                                  Clicked="Eliminar_Clicked" CommandParameter="{Binding .}" />
+                    </ViewCell.ContextActions>
+                    <Grid Padding="12" ColumnDefinitions="80,*" RowDefinitions="Auto,Auto,Auto,Auto">
+                        <Image Grid.RowSpan="4" Source="{Binding FotoImagen}"
+                               WidthRequest="60" HeightRequest="60" Aspect="AspectFill" />
+                        <Label Grid.Column="1">
+                            <Label.FormattedText>
+                                <FormattedString>
+                                    <Span Text="{Binding Nombre}" /><Span Text=" " /><Span Text="{Binding Apellido}" />
+                                </FormattedString>
+                            </Label.FormattedText>
+                        </Label>
+                        <Label Grid.Row="1" Grid.Column="1"
+                               Text="{Binding FechaNacimiento, StringFormat='Nacimiento: {0:dd/MM/yyyy}'}" />
+                        <Label Grid.Row="2" Grid.Column="1" Text="{Binding Correo}" />
+                        <Label Grid.Row="3" Grid.Column="1" Text="{Binding Telefono}" />
+                    </Grid>
+                </ViewCell>
+            </DataTemplate>
+        </ListView.ItemTemplate>
+    </ListView>
+</ContentPage>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="First_App_Imagenes.Views.PersonasPage"
+             Title="Registrar persona">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="10">
+            <Entry x:Name="Nombre" Placeholder="Nombre" />
+            
+            <Entry x:Name="Apellido" Placeholder="Apellido" />
+            <DatePicker x:Name="FechaNacimiento" />
+            <Entry x:Name="Correo" Placeholder="Correo" Keyboard="Email" />
+            <Entry x:Name="Telefono" Placeholder="Teléfono"/>
+            
+            <Button Text="Tomar foto" Clicked="btn_TomarFoto_Clicked" />
+            <Image x:Name="FotoPreview" HeightRequest="180" Aspect="AspectFit" />
+            <Button Text="Guardar" Clicked="btnguardar_clicked" />
+            <Button Text="Limpiar registro" Clicked="btnLimpiar_clicked" />
+            <Button Text="Ver personas registradas" Clicked="btnListarPersonas_clicked" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
